@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  # =================================================
+  # 服务名：riddle-app（汉字谜题后端）
+  # =================================================
+  riddle-app:
+    # 使用当前目录下的 Dockerfile 构建
+    build: .
+
+    # 容器名称
+    container_name: hanzi-riddle
+
+    # 映射端口：宿主机:容器内
+    ports:
+      - "8000:8000"
+
+    # 环境变量
+    environment:
+      # 从宿主机环境变量读取，或在 .env 文件中指定
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+
+    # 挂载卷：持久化会话数据
+    volumes:
+      # 命名卷：由 Docker 管理，删除容器数据不丢失
+      # 相当于通过docker volume create创建一个命名卷
+      - session_data:/app/session
+
+    # 自动重启（除非手动停止）
+    restart: unless-stopped
+
+# ========== 卷定义 ==========
+volumes:
+  session_data:
+    driver: local

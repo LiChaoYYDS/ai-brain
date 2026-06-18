@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汉字谜题 — AI 猜谜助手</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ========== 左侧栏 ========== -->
+  <aside class="sidebar sidebar-left">
+    <div class="logo-area">
+      <div class="logo-icon">谜</div>
+      <div class="logo-text">
+        <h1>汉字谜题</h1>
+        <span class="logo-sub">AI 猜谜助手</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="function-area">
+      <button class="btn-new-game" id="btnNewGame">
+        <span class="icon">＋</span>
+        新建游戏
+      </button>
+
+      <div class="session-list">
+        <div class="section-header">
+          <span class="icon">📋</span>
+          游戏会话
+        </div>
+        <ul class="session-items" id="sessionList">
+          <!-- JS 动态渲染 -->
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span>v1.0.0</span>
+    </div>
+  </aside>
+
+  <!-- ========== 中间会话区 ========== -->
+  <main class="main-content">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <span class="chat-title" id="chatTitle">当前会话</span>
+        <span class="chat-status" id="chatStatus">● 在线</span>
+      </div>
+      <button class="btn-clear" id="btnClearChat" title="清空对话">🗑</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message message-ai welcome-msg">
+        <div class="avatar ai-avatar">🤖</div>
+        <div class="bubble">
+          <div class="bubble-label">汉字谜题</div>
+          <p>你好！我是 AI 猜谜助手 👋</p>
+          <p>你可以：<br>
+            · 输入 <strong>出题</strong> 让我给你出一个汉字谜题<br>
+            · 输入一个汉字让我猜它的谜面<br>
+            · 让我给你 <strong>提示</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="input-wrapper">
+        <input
+          type="text"
+          class="chat-input"
+          id="chatInput"
+          placeholder="输入谜题描述或答案…"
+          autofocus
+        />
+        <button class="btn-send" id="btnSend" title="发送">➤</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== 右侧介绍栏 ========== -->
+  <aside class="sidebar sidebar-right">
+    <div class="intro-section">
+      <h2 class="intro-title">🎯 游戏简介</h2>
+
+      <div class="intro-card">
+        <h3>📖 基本介绍</h3>
+        <p>
+          《汉字谜题》是一款由 AI 驱动的互动猜谜游戏。你既可以向 AI
+          发起谜题挑战，也可以让 AI 为你出题，在趣味交互中感受汉字的博大精深。
+        </p>
+      </div>
+
+      <div class="intro-card">
+        <h3>🎮 核心玩法</h3>
+        <ul>
+          <li>📝 <strong>自己出题</strong> — 描述一个汉字，让 AI 猜谜底</li>
+          <li>❓ <strong>AI 出题</strong> — 让 AI 给你出谜，你来猜</li>
+          <li>💡 <strong>求助提示</strong> — 猜不出时向 AI 索要线索</li>
+          <li>📊 <strong>积分统计</strong> — 每猜对一题累积得分</li>
+        </ul>
+      </div>
+
+      <div class="intro-card">
+        <h3>✨ 特色功能</h3>
+        <ul>
+          <li>🤖 基于大语言模型的智能对话</li>
+          <li>🧩 涵盖象形、会意、形声多种谜题类型</li>
+          <li>⚡ 实时反馈，秒级响应</li>
+          <li>💾 历史会话自动保存</li>
+        </ul>
+      </div>
+
+      <div class="intro-card">
+        <h3>👥 适合人群</h3>
+        <ul>
+          <li>🧑‍🏫 语文教育从业者</li>
+          <li>👨‍👩‍👧‍👦 亲子互动家庭</li>
+          <li>🧠 汉字文化爱好者</li>
+          <li>🎓 各年龄段学生</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
